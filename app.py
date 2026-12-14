@@ -1,7 +1,7 @@
-from flask import Flask, request, make_response
+from flask import Flask, request, make_response, render_template
 import json
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder='templates')
 
 
 @app.route('/')
@@ -51,6 +51,14 @@ def register ():
     
     else : 
         return '\tyou will never see this message because only the specified methos reach this realm'
+
+
+# templating
+
+
+@app.route('/template')
+def template ():
+    return render_template('index.html', message='Welcome to Flask with templates')
 
 
 
