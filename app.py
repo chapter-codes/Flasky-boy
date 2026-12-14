@@ -1,4 +1,5 @@
-from flask import Flask, request
+from flask import Flask, request, make_response
+import json
 
 app = Flask(__name__)
 
@@ -32,9 +33,27 @@ def handle_params ():
 
 
 # https method
-@app.route('/register', methods=['POST'])
+@app.route('/register', methods=['GET', 'POST'])
 def register ():
-    return 'sucesfully registered'
 
+    if request.method == 'POST':
+        response = make_response(json.dumps({
+                    'success': True,
+                    "message": "user sucessfully registerd with Post request"
+                }))
+        response.status_code = 201
+        response.headers['Content-Type'] = 'application/json'
+        
+        return response 
+    
+    elif request.method == 'GET':
+        return '\tsuccessfully registered with GET Method ', 201
+    
+    else : 
+        return '\tyou will never see this message because only the specified methos reach this realm'
+
+
+
+# 
 if __name__ == '__main__' :
     app.run(host='0.0.0.0', port='8800', debug=True)
